@@ -1,5 +1,3 @@
-# **GitHub Wiki – Documentation Structure**
-
 ## **1. PSSE – Overview and Documentation**
 
 ### **1.1 Testcases Workbook Guide**
@@ -346,7 +344,7 @@ Complete the initial setup before running the test cases.
 
 2.  Copy the plant's .sav and .dyr files into the mtb_psse_dea_v3.0 folder.
 
-<img src="images/image1.png" style="width:6.39583in;height:1.22917in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image1.png" style="width:6.39583in;height:1.22917in" />
 
 *Figure 1. Installing the dependencies with pip in PowerShell.*
 
@@ -358,7 +356,7 @@ The network in the .sav file must follow the arrangement below:
 
 **DTL — Measurement/Dummy Bus — Measurement Branch — POI Bus — SCR Branch — Grid Bus — Grid Generator**
 
-<img src="images/image2.png" style="width:6.35417in;height:1.79167in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image2.png" style="width:6.35417in;height:1.79167in" />
 
 *Figure 2. Example network showing the Measurement bus (MEAS), POI bus and Grid bus (INF_GRID).*
 
@@ -406,19 +404,19 @@ The following parameters are plant-specific. Enter values that correspond to the
 | **Time step** | The DELT value specified in the solution parameters. |
 | **Generators** | For each generator, enter the bus to which the inverter/SVG is connected, together with its Machine ID. |
 
-<img src="images/image3.png" style="width:6.25in;height:0.42708in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image3.png" style="width:6.25in;height:0.42708in" />
 
 *Figure 3. Pn, Uc and Un.*
 
-<img src="images/image4.png" style="width:6.35417in;height:1.78125in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image4.png" style="width:6.35417in;height:1.78125in" />
 
 *Figure 4. Grid impedance branch, POC bus, P and Q measurement branch, Generator Terminal Bus and PPC Bus.*
 
-<img src="images/image5.png" style="width:6in;height:0.22917in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image5.png" style="width:6in;height:0.22917in" />
 
 *Figure 5. Time step and flat time.*
 
-<img src="images/image6.png" style="width:3.69792in;height:2.21875in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image6.png" style="width:3.69792in;height:2.21875in" />
 
 *Figure 6. Generator bus and Machine ID table.*
 
@@ -426,7 +424,7 @@ The following parameters are plant-specific. Enter values that correspond to the
 
 No changes are required in this worksheet. It contains all 34 CTU study tests. If needed, you can still modify test parameters such as the event time and the fault value.
 
-<img src="images/image7.png" style="width:6.39583in;height:0.85417in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image7.png" style="width:6.39583in;height:0.85417in" />
 
 *Figure 7. RfG cases worksheet.*
 
@@ -434,7 +432,7 @@ No changes are required in this worksheet. It contains all 34 CTU study tests. I
 
 Once all settings are complete, delete all files inside the seven_cases folder. Keep the folder itself. The seven steady-state cases are then regenerated for your plant when the MTB runs.
 
-<img src="images/image8.png" style="width:6.39583in;height:1.9375in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image8.png" style="width:6.39583in;height:1.9375in" />
 
 *Figure 8. Select and delete all files inside the seven_cases folder.*
 
@@ -447,13 +445,13 @@ Once all settings are complete, delete all files inside the seven_cases folder. 
 
 > python main_PSSE.py
 
-<img src="images/image9.png" style="width:6.40625in;height:0.45833in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image9.png" style="width:6.40625in;height:0.45833in" />
 
 *Figure 9. Starting the MTB with python main_PSSE.py.*
 
 4.  After a successful start, the MTB window opens. The left side is used to configure and run PSS®E; the right side is used to configure and run the plotter.
 
-<img src="images/image10.png" style="width:6.39583in;height:3.47917in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image10.png" style="width:6.39583in;height:3.47917in" />
 
 *Figure 10. MTB main window – PSS®E settings on the left and plotter settings on the right.*
 
@@ -480,11 +478,11 @@ When the run finishes:
 
 - The PSSE_cases folder contains the .sav and .dyr files for every case.
 
-<img src="images/image11.png" style="width:6.19792in;height:4.22917in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image11.png" style="width:6.19792in;height:4.22917in" />
 
 *Figure 11. The PSSE_results folder with one CSV file per case.*
 
-<img src="images/image12.png" style="width:6.19792in;height:4.23958in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image12.png" style="width:6.19792in;height:4.23958in" />
 
 *Figure 12. The PSSE_cases folder with one folder per case.*
 
@@ -502,7 +500,7 @@ When the run finishes:
 
 The generated plots are saved in the results folder in the chosen format (HTML or PDF).
 
-<img src="images/image13.png" style="width:6.20833in;height:4.64583in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image13.png" style="width:6.20833in;height:4.64583in" />
 
 *Figure 13. The results folder with the generated HTML plots.*
 
@@ -516,7 +514,7 @@ The generated plots are saved in the results folder in the chosen format (HTML o
 | **PSSE_code** | The Python scripts of the MTB. |
 | **PSSE_cases** | All files for each case: .sav, .dyr, .snp, .plb and .outx. |
 
-<img src="images/image14.png" style="width:4.60417in;height:1.02083in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image14.png" style="width:4.60417in;height:1.02083in" />
 
 *Figure 14. Output folders in the project folder.*
 
@@ -524,7 +522,7 @@ The generated plots are saved in the results folder in the chosen format (HTML o
 
 If the program fails at any point, a pop-up window shows the error, which can be traced back to its original cause. The progress window also displays execution information.
 
-<img src="images/image15.jpg" style="width:6.35417in;height:3.5625in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image15.jpg" style="width:6.35417in;height:3.5625in" />
 
 *Figure 15. Example error pop-up and traceback in the progress window.*
 
@@ -563,7 +561,7 @@ The HTML results page provides an interactive interface for navigating between s
 
 **1. Results Page Overview**
 
-<img src="images/image16.jpg" style="width:6.27083in;height:3.17708in" />
+<img src="https://raw.githubusercontent.com/ctuilconn4/MTB/main/images/image16.jpg" style="width:6.27083in;height:3.17708in" />
 
 *Figure 1. HTML results page showing rank navigation, the More Ranks dropdown and simulation plots.*
 
