@@ -1,1 +1,1 @@
-For any queries contact ctuilconn4@gmail.com
+For any queries contact ctuil.conn4@gmail.com
