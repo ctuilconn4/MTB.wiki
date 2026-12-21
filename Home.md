@@ -1,10 +1,10 @@
 # MTB (Model Test Bench)
 
-**MTB (Model Test Bench)** is an automation framework developed to support grid-compliance simulation studies using **PSS®E and PSCAD**. It automates the preparation and execution of selected simulation test cases and supports the analysis of simulation results.
+**MTB (Model Test Bench)** is an automation framework developed to support grid-compliance simulation studies using **PSSE and PSCAD**. It automates the preparation and execution of selected simulation test cases and supports the analysis of simulation results.
 
 The CTUIL MTB is intended to help generating-station owners, consultants and model developers evaluate generating-plant simulation models with reference to applicable **Indian grid requirements**, including the relevant Central Electricity Authority (CEA) technical standards and the CTUIL List of Studies.
 
-The framework provides a structured and repeatable process for preparing test cases, running simulations in PSS®E and PSCAD, reviewing plant responses and identifying model issues that may require correction.
+The framework provides a structured and repeatable process for preparing test cases, running simulations in PSSE and PSCAD, reviewing plant responses and identifying model issues that may require correction.
 
 ---
 
@@ -16,7 +16,7 @@ The following workflow illustrates how MTB can be used for pre-submission verifi
 
 The process has two broad stages:
 
-1. **Consultant / developer pre-submission verification:** Prepare the PSS®E and PSCAD simulation models, execute the selected test cases through MTB, visualise the responses and review the results using the CON4 Analyser. If the results do not meet the applicable CEA criteria, the model can be tuned and the MTB checks repeated before submission.
+1. **Consultant / developer pre-submission verification:** Prepare the PSSE and PSCAD simulation models, execute the selected test cases through MTB, visualise the responses and review the results using the CON4 Analyser. If the results do not meet the applicable CEA criteria, the model can be tuned and the MTB checks repeated before submission.
 2. **CTUIL formal review:** Submit the model and supporting MTB results for CTUIL review. If observations are issued, the developer can revise the model and return to the MTB testing stage before resubmitting the updated results.
 
 The timelines shown in the workflow are indicative process durations, not guaranteed completion times.
@@ -39,9 +39,9 @@ MTB is organised as a sequence of modules. The process is iterative: developers 
 
 The main modules are:
 
-1. **Test Case Preparation** – Select and prepare the required test cases and verify the case setup and initial operating conditions.
-2. **Batch Running of Simulation Cases** – Execute the selected PSCAD and PSS®E cases through the MTB automation workflow.
-3. **Visualization Tool** – View and inspect PSCAD and PSS®E simulation results through a common HTML-based visualisation platform.
+1. **Build Scenarios** – Select and prepare the required test cases and verify the case setup and initial operating conditions.
+2. **Batch Running of Simulation Cases** – Execute the selected PSCAD and PSSE cases through the MTB automation workflow.
+3. **Visualization Tool** – View and inspect PSCAD and PSSE simulation results through a common HTML-based visualisation platform.
 4. **CON4 Analyser** – Analyse compliance and non-compliance behaviour, identify response differences and determine areas where model tuning may be required.
 
 The return arrows in the module-flow diagram represent the iterative debugging and refinement process. A developer can revisit the relevant preceding module, make corrections and repeat the required checks.
@@ -55,10 +55,34 @@ The MTB documentation is maintained in the project GitHub Wiki. The following pa
 | Section | Documentation | Purpose |
 |---|---|---|
 | 1 | [MTB Wiki – Home](https://github.com/ctuilconn4/MTB/wiki) | Main documentation index and project guidance. |
-| 2 | [PSSE: Overview and Documentation](https://github.com/ctuilconn4/MTB/wiki/1.-PSSE:-Overview-and-Documentation) | PSS®E MTB workflow, testcase workbook, configuration and simulation guidance. |
+| 2 | [PSSE: Overview and Documentation](https://github.com/ctuilconn4/MTB/wiki/1.-PSSE:-Overview-and-Documentation) | PSSE MTB workflow, testcase workbook, configuration and simulation guidance. |
 | 3 | [PSCAD: Overview and Documentation](https://github.com/ctuilconn4/MTB/wiki/2.-PSCAD:-Overview-and-Documentation) | PSCAD MTB workflow, testcase workbook, configuration and EMT simulation guidance. |
 
 Refer to the Wiki pages for the detailed setup instructions and the latest project-specific procedures.
+
+---
+
+## MTB Scope: What It Covers and Excludes
+
+The MTB is a framework for dynamic simulation testing and evidence. It does not replace the other checks that sit around it.
+
+**Table 1: MTB scope**
+
+| Area | What the MTB covers | What the MTB does not cover |
+|---|---|---|
+| Simulation | Dynamic RMS (PSSE) and EMT (PSCAD) test cases, run in batches | Steady-state and power quality simulation studies; the seven PSSE operating points are used only as initial conditions for the dynamic tests |
+| Model checks | Automated compliance checks of simulation outputs against configured criteria | Model sanity checks |
+| Results | Interactive HTML plots and traceable evidence for each test, restricted to parameters at the POI | Review of unit-level simulation results; review of equipment-level plots in plant simulations |
+| Documentation | Run records linking cases, model revisions and criteria versions | Review of test reports and other documentation |
+| Plant types | Renewable energy sources, with emphasis on dynamic requirements where re-tuning is time-consuming | Other plant types |
+
+---
+
+## Applicability and Responsibility for Compliance
+
+Use of MTB in grid-integration processes is voluntary, though strongly recommended, as it helps expedite grid integration. The predefined test cases are designed to identify non-compliant behaviour broadly; they are not exhaustive or fixed. Existing cases can be edited, and new cases added when relevant to assess compliance for a specific plant. Using MTB, including its predefined case sets, does not guarantee model compliance. The plant owner remains responsible for ensuring that models comply with the requirements applicable at any time, regardless of which test cases were run.
+
+Regardless of which test cases are run or passed, the connected plant must not cause grid instability or reduce grid security. Passing the predefined (or any) MTB test cases does not by itself constitute approval. A model will not be approved unless there is sufficient confidence, established through any additional analysis and testing required, that this condition is met.
 
 ---
 
@@ -68,8 +92,7 @@ The MTB requires the relevant simulation software and Python environment to be i
 
 ### Python Version Requirement
 
-- **Required:** Python version below 3.14.
-- **Recommended:** Python 3.14
+**Required:** Python **3.14** or **3.13.4** only. Versions lower or higher than these are not supported.
 
 Install the main MTB Python dependencies from the repository root:
 
@@ -86,9 +109,9 @@ python -m pip install -r requirements.txt
 
 The principal software requirements are:
 
-- **PSS®E** – for RMS simulation studies.
+- **PSSE** – for RMS simulation studies.
 - **PSCAD** – for EMT simulation studies.
-- **Python** – Version below 3.14, preferably **Python 3.13.4**, for MTB automation scripts and supporting utilities.
+- **Python** – version 3.14 or 3.13.4, for MTB automation scripts and supporting utilities.
 - **Plotter dependencies** – for generating interactive simulation reports.
 
 Users must have the appropriate software installations, licences, model files and compiler dependencies required by their simulation environment.
